@@ -1,0 +1,9 @@
+{
+  "name": "Playlist de exemplo",
+  "cover": "capa.jpg",
+  "tracks": [
+    { "name": "Pulso", "file": "pulso.m4a" },
+    { "name": "Respira", "file": "respira.m4a" },
+    { "name": "Subida", "file": "subida.m4a" }
+  ]
+}

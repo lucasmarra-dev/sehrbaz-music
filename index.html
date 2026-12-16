@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Áudios de treino</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEMklEQVR4nO3dTZLTQBBEYQ/BbeAocFquwn1g0RvHeHLGkrqrMtvvWxOEVH4qGeOftx+//t2Aj3zrPgD4Ig5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARB6Tv3QfQ5u+fA3/45+9lx2Hs7XW+guFQDZ97kVb2j2NiE4/2rmTbOJY28WjLSnaLo7iJRztVsk8c7Vnc2yORHeKwyuJeeiLZcdhmcS83keAXwSLKuOUc56PIzRE67rgVkrc5Qsu4BR55WBxx830n6/hjbitZY/1SxC0mY3NsVsYt5IwCNse6OT55+bYfQBf3OKY/MBcfD7fjWco6Duf/ZHc+tll845gy/YK5pxznCaZxXJ948bjjDvgZjnFcHHTjlHOP/EN2/5SNnq/bs92LvDbHlelYXXZ7nIjR5thjoMOV4/HZH0ZxnOZWxuB5VIe43FbOXS4RD0DuqVlsjtzxPePccTrcXPrj2LuMIbSP/jhOyCpjSDzm5jhOXByJUx5OHHnv8uiM46XKGLL6iLytoEZbHC+4Noag5RGzOfYoY0g5l544jl4KKdN83tEzalkeMZsD9RriYG0M/svDfXPsWsZgfnbVcbS/JByteHrWm8P8wprC+RxL42BtXFc5Q9/N4XxJzWV7pnVxsDZmKZuk6eawvZgW8Txf0zjgoCgOvmj8S4fOuubOwuaAZBfHa66Nwe3ci35SY5w2/2C5rjKg0t9buT8xQjmkZan0f6jpvhK3vdrCZyD9ccCW3RNS+CAOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBU+mafdz55v88LvrHDcBoN7+fgnej3nKdRGsfptwZumYj/NDI+DrnfG04jpuH4oaZFf4OPlGksv6281G9tfilrGms3x4rAc1dI3DR4nQPSwjjWRZ24PBKnsSqO1Y9fVh+h01gSR80jl9JH7jR4zgFpfhyVF7T/8oieBpsD0uQ46i9l5+WRPg02ByTigEQckGbG0XX793zascE02ByQiAMScUAiDkjEAYk4IBEHJOKARByQZsbR9aEBzw8rbDANNgck4oBEHJAmx1F/o/V8wjGkT4PNAWl+HJWXi/PaGKKnweaAtCSOmsvFf20MudNYtTlWTySljCF0GgtvK+smklXGkDgNnnNAWhvHiqgT18YQN42ir5qc8n753CzeSZlG0W3l+plsU8YtZxp1zzmunM9OZQwR0+DrrZs5T6Pzt+wNvwq+keE0OuOAOV7ngEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAHpPyqeDrvqt5sfAAAAAElFTkSuQmCC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Treino">
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Treino%20%26%20%C3%81udios%22,%22short_name%22:%22Treino%22,%22display%22:%22standalone%22,%22start_url%22:%22.%22,%22background_color%22:%22%23e9edf2%22,%22theme_color%22:%22%232b4cff%22}">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="bg"></div>
+
+<div class="tabs"><i class="pill" id="pill"></i>
+ <button id="tb0" class="tab on" onclick="showTab(0)">Áudios</button>
+ <button id="tb1" class="tab" onclick="showTab(1)">Treinos</button></div>
+
+<main id="home">
+ <div class="top"><h1>Áudios</h1><button class="pri sm" onclick="openSh()">Nova playlist</button></div>
+ <div id="grid"></div>
+ <p class="mu" id="warn"></p><small id="st"></small>
+</main>
+
+<main id="pv" hidden>
+ <button class="ghost" onclick="home()">Voltar</button>
+ <div class="hero">
+  <div class="art" id="pc"></div>
+  <h2 id="pn"></h2><p class="sub" id="pk"></p>
+  <div class="pair">
+   <button class="tint" onclick="play(cur_pl,'seq')">Reproduzir</button>
+   <button class="tint" onclick="play(cur_pl,'rnd')">Aleatório</button>
+  </div>
+  <div class="links">
+   <label class="lnk">Adicionar áudios<input type="file" id="ad" multiple hidden></label>
+   <label class="lnk">Trocar capa<input type="file" id="cc" accept="image/*" hidden></label>
+   <button class="lnk" id="eb" onclick="toggleEdit()">Editar lista</button>
+   <button class="lnk danger" onclick="rm()">Excluir playlist</button>
+  </div>
+ </div>
+ <ol id="tl"></ol>
+</main>
+
+<main id="tr" hidden>
+ <div class="top"><h1>Treinos</h1><button class="pri sm" onclick="addDay()">Novo dia</button></div>
+ <div id="days"></div>
+ <small>As alterações são salvas enquanto você digita.</small>
+</main>
+
+<div id="sh" hidden><div class="box"><h2>Nova playlist</h2>
+ <input type="text" id="nm" placeholder="Nome da playlist">
+ <label class="opt">Adicionar áudios<input type="file" id="fl" multiple hidden></label>
+ <label class="opt">Capa (opcional)<input type="file" id="cv" accept="image/*" hidden></label>
+ <div class="mu" id="sel">Nada selecionado</div>
+ <div class="row"><button class="opt" onclick="closeSh()">Cancelar</button><button class="pri" id="cbtn" onclick="create()">Criar playlist</button></div>
+</div></div>
+
+<div id="fp">
+ <div class="fh"><button class="ghost" onclick="collapse()">Minimizar</button></div>
+ <div class="art big" id="fc"></div>
+ <div class="meta"><h2 id="fti">—</h2><p class="sub" id="fpl"></p></div>
+ <input type="range" id="fsk" min="0" max="1000" value="0" aria-label="Progresso">
+ <div class="tm"><small id="fte">0:00</small><small id="ftt">0:00</small></div>
+ <div class="ctl2">
+  <button class="ghost" onclick="prev()">Anterior</button>
+  <button class="pri play" id="fpp" onclick="toggle()">Tocar</button>
+  <button class="ghost" onclick="nxt()">Próxima</button>
+ </div>
+ <div class="mode"><button class="ghost" id="fmd" onclick="toggleMode()">Sequência</button><button class="ghost" onclick="openQ()">Fila</button></div>
+</div>
+
+<div id="am" hidden onclick="closeAm()"><div class="box" onclick="event.stopPropagation()">
+ <b id="amt"></b>
+ <button class="opt" id="am1" onclick="qAdd('next')">Tocar em seguida</button>
+ <button class="opt" id="am2" onclick="qAdd('end')">Adicionar ao fim da fila</button>
+ <button class="opt" onclick="closeAm()">Cancelar</button>
+</div></div>
+<div id="toast" role="status"></div>
+
+<div id="qp">
+ <div class="qh"><h2>Fila</h2><button class="ghost" onclick="closeQ()">Fechar</button></div>
+ <div id="ql"></div>
+</div>
+
+<div id="bar" hidden onclick="expand()">
+ <div class="art mini" id="mc"></div>
+ <div class="mt"><b id="ti">—</b><small id="mpl"></small></div>
+ <button class="ghost" id="pp" onclick="event.stopPropagation();toggle()">Tocar</button>
+ <button class="ghost" onclick="event.stopPropagation();nxt()">Próxima</button>
+ <i class="mline" id="mline"></i>
+</div>
+
+<script src="script.js" defer></script>
+</body></html>
